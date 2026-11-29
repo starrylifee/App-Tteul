@@ -359,5 +359,11 @@
     "icon": "line-segments",
     "name": "꺾은선",
     "petal": "F-SKY"
+  },
+  {
+    "slug": "bitnori-museum",
+    "icon": "flashlight",
+    "name": "손전등",
+    "petal": "F-BROWN"
   }
 ]

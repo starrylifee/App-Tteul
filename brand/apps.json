@@ -470,5 +470,13 @@
     "category": "교과",
     "url": "https://kkeokkeok-games.vercel.app/",
     "thumbnail": ""
+  },
+  {
+    "id": null,
+    "slug": "bitnori-museum",
+    "title": "빛놀이 미술관",
+    "category": "교과",
+    "url": "https://bitnori-museum.vercel.app/",
+    "thumbnail": ""
   }
 ]
