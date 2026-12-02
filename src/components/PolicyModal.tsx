@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from 'react';
+import Link from 'next/link';
 import { PrivacyContent, TermsContent } from './PolicyContent';
 
 interface PolicyModalProps {
@@ -58,6 +59,9 @@ export default function PolicyModal({ isOpen, onClose, type }: PolicyModalProps)
 
                 {/* Content */}
                 <div className="p-6 overflow-y-auto max-h-[calc(85vh-80px)]">
+                    {type === 'terms' && (
+                        <p className="mb-4"><Link href="/terms" className="text-primary-700 underline">공통 이용약관 전체 페이지 열기</Link></p>
+                    )}
                     {type === 'privacy' ? <PrivacyContent /> : <TermsContent />}
                 </div>
             </div>
