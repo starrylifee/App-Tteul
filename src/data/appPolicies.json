@@ -393,6 +393,17 @@
     ]
   },
   {
+    "slug": "knn-lab",
+    "name": "KNN 땅따먹기",
+    "url": "https://knn-lab.vercel.app/game.html",
+    "privacy": [
+      "등록된 KNN 땅따먹기 게임은 점을 놓고 가장 가까운 이웃을 계산하는 과정을 브라우저에서 처리합니다. 이 게임은 플레이 결과를 별도로 저장하지 않습니다."
+    ],
+    "terms": [
+      "점의 위치와 이웃 수를 바꾸며 KNN 분류 결과를 살펴볼 수 있습니다. 이 안내는 갤러리에 연결된 땅따먹기 게임에 해당합니다."
+    ]
+  },
+  {
     "slug": "hangul-typing",
     "name": "한글 타자 연습",
     "url": "https://hangul-typing-xi.vercel.app",
