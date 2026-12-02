@@ -1,0 +1,12 @@
+.page { min-height: 100dvh; padding: clamp(18px, 5vw, 64px) 16px; background: #f6f7f1; color: #293a32; }
+.document { max-width: 46rem; margin: auto; padding: clamp(20px, 6vw, 50px); border: 1px solid #dce3d6; border-radius: 18px; background: white; font-size: 1rem; line-height: 1.75; overflow-wrap: anywhere; }
+.navigation { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .9rem; }
+.document a { color: #345f43; text-decoration: underline; text-underline-offset: 3px; }
+.document h1 { margin: 20px 0 8px; font-weight: 750; font-size: clamp(1.6rem, 5vw, 2.2rem); }
+.document h2 { font-size: 1.15rem; font-weight: 700; margin-top: 24px; }
+.document p { margin-block: .6em; }
+.intro, .contact { color: #52645a; }
+.common { border-top: 1px solid #dce3d6; margin-top: 28px; padding-top: 12px; }
+.common summary { color: #345f43; font-weight: 700; cursor: pointer; padding-block: 8px; }
+.common > div { color: #43564b; }
+.common h3 { color: #354a37; }
