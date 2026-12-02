@@ -150,9 +150,10 @@
     ],
     "privacyUrl": "https://metacog-unicorn.vercel.app/privacy",
     "terms": [
-      "메타인지 유니콘의 자체 이용약관을 확인해 주세요."
+      "앱뜰 공통 이용약관과 이 앱의 보충 조항은 2026년 12월 11일 0시(한국시간)부터 적용됩니다.",
+      "학생은 입장 코드와 출석번호로 과제에 참여합니다. AI의 질문·점수·피드백을 수업에 어떻게 활용할지는 교사가 판단합니다. 그라운드 포인트 지급에는 교사의 연동 설정이 필요합니다."
     ],
-    "termsUrl": "https://metacog-unicorn.vercel.app/terms"
+    "termsSupplementUrl": "https://metacog-unicorn.vercel.app/terms"
   },
   {
     "slug": "growndcard-english",
@@ -256,9 +257,10 @@
     ],
     "privacyUrl": "https://20260424-metacog-2-shindayun.vercel.app/privacy",
     "terms": [
-      "오늘배움봇이 게시한 별도 이용약관이 적용됩니다."
+      "앱뜰 공통 이용약관과 이 앱의 보충 조항은 2026년 12월 11일 0시(한국시간)부터 적용됩니다.",
+      "??? ??? ??? ??? ????? ????? ?? ?? ??? ??? ?? ??? ???. ??? ???? AI? ?? ??? ?? ? ????. AI? ??? ???? ??? ??? ????? ??? ?????."
     ],
-    "termsUrl": "https://20260424-metacog-2-shindayun.vercel.app/terms"
+    "termsSupplementUrl": "https://20260424-metacog-2-shindayun.vercel.app/terms"
   },
   {
     "slug": "shindapkidsmap",
@@ -619,9 +621,10 @@
     ],
     "privacyUrl": "https://pepero-online.vercel.app/privacy",
     "terms": [
-      "빼빼로 온라인은 앱뜰 하위 프로그램으로, 자체 이용약관에서 선물과 메시지 및 교사 운영 규칙을 안내합니다."
+      "앱뜰 공통 이용약관과 이 앱의 보충 조항은 2026년 12월 11일 0시(한국시간)부터 적용됩니다.",
+      "화면에서 뽑는 빼빼로는 친구에게 메시지와 함께 보내는 가상 선물입니다. 현금이나 실물 상품으로 교환할 수 없습니다. 교사는 부적절한 메시지를 가리거나 학급 기록을 삭제할 수 있습니다."
     ],
-    "termsUrl": "https://pepero-online.vercel.app/terms"
+    "termsSupplementUrl": "https://pepero-online.vercel.app/terms"
   },
   {
     "slug": "chueok-nori",
