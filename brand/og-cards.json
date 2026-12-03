@@ -1,0 +1,437 @@
+{
+  "ai-style-changer": {
+    "subject": "미술 · AI",
+    "caption": [
+      "입어 보고 싶은 옷을 골라",
+      "스타일을 바꿔요"
+    ]
+  },
+  "artlens": {
+    "subject": "미술 감상",
+    "caption": [
+      "작품을 자세히 보고",
+      "관찰한 내용을 기록해요"
+    ]
+  },
+  "ai-region-drawing": {
+    "subject": "미술 · AI",
+    "caption": [
+      "화면을 영역으로 나눠",
+      "원하는 그림을 만들어요"
+    ]
+  },
+  "ai-democracy": {
+    "subject": "사회 · 시민교육",
+    "caption": [
+      "가상 도시를 걸으며",
+      "사회 문제를 탐색해요"
+    ]
+  },
+  "kidari-checker": {
+    "subject": "기초학력 · 학급운영",
+    "caption": [
+      "지도일지를 모아",
+      "기록을 점검해요"
+    ]
+  },
+  "class-division": {
+    "subject": "학급운영",
+    "caption": [
+      "분반 조건을 정하고",
+      "반 편성 결과를 살펴요"
+    ]
+  },
+  "quiz-map": {
+    "subject": "퀴즈 제작",
+    "caption": [
+      "문제를 입력해",
+      "퀴즈 레이스 맵을 만들어요"
+    ]
+  },
+  "spring-art": {
+    "subject": "미술 감상",
+    "caption": [
+      "살펴봄·생각해봄·피워봄",
+      "세 단계로 작품을 만나요"
+    ]
+  },
+  "musicandmath": {
+    "subject": "수학 · 음악",
+    "caption": [
+      "분수로 한 마디를 채우고",
+      "리듬을 들어요"
+    ]
+  },
+  "contour-line": {
+    "subject": "초등 4학년 사회",
+    "caption": [
+      "산의 높이를 바꾸며",
+      "등고선을 비교해요"
+    ]
+  },
+  "bignumber": {
+    "subject": "수학 · 큰 수",
+    "caption": [
+      "만·억·조 단위 수를",
+      "한글과 숫자로 바꿔요"
+    ]
+  },
+  "guess-game": {
+    "subject": "수학 · 어림",
+    "caption": [
+      "각도와 길이, 넓이를",
+      "눈으로 어림해요"
+    ]
+  },
+  "metacog-unicorn": {
+    "subject": "학습 돌아보기",
+    "caption": [
+      "배운 내용을 설명하고",
+      "이해한 만큼 확인해요"
+    ]
+  },
+  "growndcard-english": {
+    "subject": "영어 · 낱말",
+    "caption": [
+      "영어 단어를 연습하고",
+      "퀴즈로 확인해요"
+    ]
+  },
+  "voicejump": {
+    "subject": "소리 게임",
+    "caption": [
+      "목소리 크기를 조절해",
+      "닭을 점프시켜요"
+    ]
+  },
+  "ezmaker-temp": {
+    "subject": "과학 · 메이커",
+    "caption": [
+      "센서를 연결해",
+      "온도 변화를 관찰해요"
+    ]
+  },
+  "digital-footprint": {
+    "subject": "디지털 시민교육",
+    "caption": [
+      "온라인에 남는 흔적에서",
+      "개인정보를 찾아요"
+    ]
+  },
+  "book-timer": {
+    "subject": "학급운영 · 독서",
+    "caption": [
+      "자기 번호를 눌러",
+      "아침 독서를 기록해요"
+    ]
+  },
+  "tuttle-run": {
+    "subject": "창의적 체험활동",
+    "caption": [
+      "거북이에게 명령을 내려",
+      "학교에서 보물을 찾아요"
+    ]
+  },
+  "grownd-minigame": {
+    "subject": "교실 놀이",
+    "caption": [
+      "미니게임을 골라 풀고",
+      "포인트를 모아요"
+    ]
+  },
+  "vibe-shindap": {
+    "subject": "교사학습공동체",
+    "caption": [
+      "교사들이 만든 수업 앱을",
+      "한곳에서 살펴봐요"
+    ]
+  },
+  "metacog-unicorn-imagegen": {
+    "subject": "미술 · AI",
+    "caption": [
+      "감상 글을 불러와",
+      "나만의 그림을 만들어요"
+    ]
+  },
+  "today-learning-bot": {
+    "subject": "학습 돌아보기",
+    "caption": [
+      "오늘 배운 내용을",
+      "챗봇과 되짚어 봐요"
+    ]
+  },
+  "shindapkidsmap": {
+    "subject": "학교 탐험",
+    "caption": [
+      "지도에서 장소를 골라",
+      "학교 주변을 탐험해요"
+    ]
+  },
+  "nfc-exercise-games": {
+    "subject": "체육 · NFC",
+    "caption": [
+      "태그하고 몸을 움직여",
+      "운동 미션을 수행해요"
+    ]
+  },
+  "shindap-rullet": {
+    "subject": "학급운영 · 추첨",
+    "caption": [
+      "구슬을 출발시켜",
+      "당첨자를 뽑아요"
+    ]
+  },
+  "seoul-edu-rullet": {
+    "subject": "학급운영 · 추첨",
+    "caption": [
+      "구슬 레이스로 뽑고",
+      "모둠과 자리를 정해요"
+    ]
+  },
+  "mycl-contest": {
+    "subject": "창작 · AI",
+    "caption": [
+      "학생의 기획서로",
+      "웹앱을 만들어요"
+    ]
+  },
+  "total-visual-art": {
+    "subject": "미술 · 창작",
+    "caption": [
+      "작품을 감상하고",
+      "그림 속 세계를 탐험해요"
+    ]
+  },
+  "patent-maker": {
+    "subject": "발명 교육",
+    "caption": [
+      "발명 아이디어를 정리해",
+      "명세서를 작성해요"
+    ]
+  },
+  "art-language": {
+    "subject": "예술 융합",
+    "caption": [
+      "그림을 음악으로 옮기며",
+      "예술의 언어를 탐색해요"
+    ]
+  },
+  "aiteacher26": {
+    "subject": "교원 연수",
+    "caption": [
+      "과정별 도구를 골라",
+      "수업을 설계하고 실습해요"
+    ]
+  },
+  "alpha-centauri-zeta": {
+    "subject": "과학 · 우주 미션",
+    "caption": [
+      "단서를 모아 팀과 함께",
+      "우주 구조 작전에 나서요"
+    ]
+  },
+  "uriban-board": {
+    "subject": "학급운영 · 소통",
+    "caption": [
+      "우리 반 게시판에",
+      "글과 사진을 올려요"
+    ]
+  },
+  "kkeutmalitgi": {
+    "subject": "국어 · 낱말 놀이",
+    "caption": [
+      "낱말을 소리 내 말하며",
+      "AI와 끝말잇기를 해요"
+    ]
+  },
+  "knn-lab": {
+    "subject": "수학 · AI",
+    "caption": [
+      "가까운 이웃의 표로",
+      "땅의 주인을 정해요"
+    ]
+  },
+  "hangul-typing": {
+    "subject": "정보 · 한글 타자",
+    "caption": [
+      "손가락 자리를 익히고",
+      "낱말과 문장을 쳐요"
+    ]
+  },
+  "todaystar": {
+    "subject": "과학 · 천체 관측",
+    "caption": [
+      "날씨와 달빛을 살펴",
+      "별 보기 좋은 때를 찾아요"
+    ]
+  },
+  "moving-drawings": {
+    "subject": "미술 · 애니메이션",
+    "caption": [
+      "내가 그린 캐릭터를",
+      "무대에서 춤추게 해요"
+    ]
+  },
+  "milk-check": {
+    "subject": "학급운영",
+    "caption": [
+      "빈 우유 팩을 찍고",
+      "우리 반 기록을 살펴요"
+    ]
+  },
+  "science-star": {
+    "subject": "초등 4학년 과학",
+    "caption": [
+      "달과 행성을 움직이며",
+      "밤하늘을 관찰해요"
+    ]
+  },
+  "woos-program": {
+    "subject": "학생 기획 게임",
+    "caption": [
+      "학생이 기획한 게임을",
+      "골라서 플레이해요"
+    ]
+  },
+  "drawing-worlds": {
+    "subject": "미술 · 3D 탐험",
+    "caption": [
+      "그림 속 세상에 들어가",
+      "친구와 함께 걸어요"
+    ]
+  },
+  "urinecut": {
+    "subject": "학급 행사 · 사진",
+    "caption": [
+      "프레임과 스티커로",
+      "우리 반 사진을 꾸며요"
+    ]
+  },
+  "deskcat": {
+    "subject": "창의적 체험활동",
+    "caption": [
+      "말을 걸고 함께 시간을 보낼",
+      "고양이 치즈를 만나요"
+    ]
+  },
+  "grownd-claw": {
+    "subject": "교실 놀이",
+    "caption": [
+      "집게를 움직여",
+      "나만의 인형을 모아요"
+    ]
+  },
+  "urisky": {
+    "subject": "과학 · 천체 관측",
+    "caption": [
+      "건물 너머 하늘을 보고",
+      "우리 동네 관측지를 찾아요"
+    ]
+  },
+  "read-the-story": {
+    "subject": "영어 · 이야기",
+    "caption": [
+      "동화 속을 탐험하며",
+      "영어 문장을 소리 내 읽어요"
+    ]
+  },
+  "startrail": {
+    "subject": "과학 · AR 관측",
+    "caption": [
+      "풍경 위에 별자리를 띄워",
+      "별이 흐르는 길을 살펴요"
+    ]
+  },
+  "starfinder": {
+    "subject": "과학 · 천체 관측",
+    "caption": [
+      "사진 속 별을 찾아",
+      "성도와 비교해요"
+    ]
+  },
+  "nextyear": {
+    "subject": "학급운영 · 교육과정",
+    "caption": [
+      "학사일정을 짜고",
+      "연간 수업시수를 확인해요"
+    ]
+  },
+  "class-bookshelf": {
+    "subject": "학급운영 · 독서",
+    "caption": [
+      "우리 반 책장을 채우고",
+      "책을 읽은 날을 기록해요"
+    ]
+  },
+  "steam-club": {
+    "subject": "초등 4학년 STEAM",
+    "caption": [
+      "수학과 사회 개념을",
+      "학생이 만든 게임으로 만나요"
+    ]
+  },
+  "campus-micro-gp": {
+    "subject": "과학 · 레이싱",
+    "caption": [
+      "미니카로 코스를 달리며",
+      "원리 퀴즈를 풀어요"
+    ]
+  },
+  "pepero-online": {
+    "subject": "학급 행사",
+    "caption": [
+      "친구 번호를 골라",
+      "빼빼로와 한마디를 보내요"
+    ]
+  },
+  "chueok-nori": {
+    "subject": "교실 놀이",
+    "caption": [
+      "책상 위 동전 축구부터",
+      "땅따먹기까지 함께 놀아요"
+    ]
+  },
+  "card-ten": {
+    "subject": "수학 · 카드 게임",
+    "caption": [
+      "카드를 한 장씩 뒤집어",
+      "합을 10에 가깝게 만들어요"
+    ]
+  },
+  "first-snow-post": {
+    "subject": "겨울 학급 활동",
+    "caption": [
+      "눈마을에서 퀴즈를 풀고",
+      "미덕 트리에 불을 밝혀요"
+    ]
+  },
+  "bitnori-museum": {
+    "subject": "미술 · 빛 탐구",
+    "caption": [
+      "빛을 섞고 반사하며",
+      "나만의 작품을 만들어요"
+    ]
+  },
+  "k-motif-studio": {
+    "subject": "미술 · 디자인",
+    "caption": [
+      "전통 문양을 골라",
+      "운동화에 입혀요"
+    ]
+  },
+  "kkeokkeok-games": {
+    "subject": "수학 · 그래프",
+    "caption": [
+      "꺾은선그래프를 읽으며",
+      "게임을 즐겨요"
+    ]
+  },
+  "contour-island-lab": {
+    "subject": "초등 4학년 · 사회",
+    "caption": [
+      "섬의 등고선을 따라 걸으며",
+      "같은 높이의 길을 찾아요"
+    ],
+    "footer": "#204739"
+  }
+}

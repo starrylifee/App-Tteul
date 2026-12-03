@@ -2,14 +2,11 @@
 // 누가 고르든(Claude·Codex·사람) 이 검사를 통과해야 브랜드에 들어온다.
 //   node lint.mjs                 → 전부
 //   node lint.mjs starfinder ...  → 지정한 slug만 (겹침 검사는 늘 전체 기준)
+//   --og-only 또는 --icons-only  → 해당 출력에 필요한 항목만 검사
 import { readFileSync, existsSync } from "node:fs";
-import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
-import { specs, PETALS, ICONS, iconBody, isCustom, customFile, fitTitle, TITLE_SIZE, MAX_LINES } from "./build.mjs";
-
-const ROOT = dirname(fileURLToPath(import.meta.url));
-const apps = JSON.parse(readFileSync(join(ROOT, "apps.json"), "utf8"));
+import { apps, categories, specs, PETALS, ICONS, iconBody, isCustom, customFile, cardInputs, buildArgs } from "./build.mjs";
 
 // 쓰지 않는 그림(BRAND.md 2장 금지 목록): UI·로고처럼 읽히는 것, 흔한 사물, 얼굴·사람, 반짝이
 const BANNED = [
@@ -23,15 +20,22 @@ const BANNED = [
   [/^(cursor|hand-pointing|share|link|download|upload|power|sign-in|sign-out)/, "UI 기호"],
 ];
 
-const only = process.argv.slice(2);
+let selection;
+try { selection = buildArgs(process.argv.slice(2)); }
+catch (error) { console.error(error.message); process.exit(1); }
+const { slugs, mode } = selection;
 const errors = [], warns = [];
 const err = (slug, msg) => errors.push(`${slug}: ${msg}`);
 const warn = (slug, msg) => warns.push(`${slug}: ${msg}`);
 
 // 1) 앱 목록과 명세가 1:1인가
 const specSlugs = new Set(specs.map((s) => s.slug));
+const appSlugs = new Set(apps.map((a) => a.slug));
+for (const slug of slugs) {
+  if (!appSlugs.has(slug) && !specSlugs.has(slug)) err(slug, "등록되지 않은 slug입니다 (apps.json · flowers.json)");
+}
 for (const a of apps) if (!specSlugs.has(a.slug)) err(a.slug, "flowers.json에 없음");
-for (const s of specs) if (!apps.some((a) => a.slug === s.slug)) err(s.slug, "apps.json에 없는 slug");
+for (const s of specs) if (!appSlugs.has(s.slug)) err(s.slug, "apps.json에 없는 slug");
 
 // 2) 그림 겹침(전체 기준)
 const byIcon = new Map();
@@ -47,8 +51,9 @@ const coverage = (icon) => {
 };
 
 for (const s of specs) {
-  if (only.length && !only.includes(s.slug)) continue;
+  if (!slugs.includes(s.slug)) continue;
   const app = apps.find((a) => a.slug === s.slug);
+  if (app && !categories[app.category]) err(s.slug, "apps.json의 category를 categories.json에서 확인하세요");
   if (!s.icon) { err(s.slug, "icon이 없음"); continue; }
   const custom = isCustom(s.icon);
   if (!custom && !existsSync(join(ICONS, `${s.icon}-fill.svg`))) { err(s.slug, `아이콘 ${s.icon}이 Phosphor fill에도 icons/에도 없음`); continue; }
@@ -66,14 +71,14 @@ for (const s of specs) {
   if (s.allow) console.log(`예외  ${s.slug}: ${s.allow}`);
   const c = coverage(s.icon);
   if (c < 0.12) warn(s.slug, `${s.icon} 그림이 가늘다(채움 ${(c * 100).toFixed(0)}%) — 32px에서 사라질 수 있다`);
-  // 이름: 96px 고정, 최대 3줄. 3줄로도 안 들어가 글씨를 줄였으면 알려 준다
-  const title = s.ogTitle || app?.title || "";
-  const fit = fitTitle(title);
-  if (!fit) err(s.slug, `이름 「${title}」이 가운뎃점 때문에 ${MAX_LINES}줄을 넘음 — ogTitle(짧은 이름)을 적을 것`);
-  else if (fit.size < TITLE_SIZE) warn(s.slug, `이름 「${title}」이 ${MAX_LINES}줄로도 안 들어가 ${fit.size}px로 줄어듦 — 짧은 이름(ogTitle)을 검토`);
+  if (mode !== "icons") {
+    const title = s.ogTitle || app?.title;
+    if (typeof title !== "string" || !title.trim()) err(s.slug, "OG에 표시할 앱 이름이 필요합니다");
+    try { cardInputs(s.slug); } catch (error) { err(s.slug, error.message); }
+  }
 }
 
 for (const w of warns) console.log(`경고  ${w}`);
 for (const e of errors) console.log(`오류  ${e}`);
-console.log(`\n검사 ${only.length || specs.length}개 — 오류 ${errors.length}, 경고 ${warns.length}`);
+console.log(`\n검사 ${slugs.length}개 — 오류 ${errors.length}, 경고 ${warns.length}`);
 if (errors.length) process.exitCode = 1;

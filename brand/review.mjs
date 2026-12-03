@@ -1,21 +1,20 @@
 // 검수용 렌더 시트 R1~R9를 out/_review/ 에 만든다 (기획서 8-1).
 //   node review.mjs                       → flowers/ 의 꽃 전부
 //   node review.mjs class-bookshelf ...   → 지정한 slug만 (나란히 비교)
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { mkdirSync } from "node:fs";
+import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
-import { Resvg } from "@resvg/resvg-js";
-import { build, compose } from "./build.mjs";
+import { compose, png, specs } from "./build.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 // REVIEW_OUT 환경변수로 시트 폴더를 바꿀 수 있다(여러 작업이 동시에 돌 때 덮어쓰지 않게)
-const OUT = process.env.REVIEW_OUT ? join(ROOT, process.env.REVIEW_OUT) : join(ROOT, "out", "_review");
+const OUT = resolve(ROOT, process.env.REVIEW_OUT || "out/_review");
 mkdirSync(OUT, { recursive: true });
 
 const slugs = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : readdirSync(join(ROOT, "flowers")).filter((f) => f.endsWith(".svg")).map((f) => f.slice(0, -4));
+  : specs.map((s) => s.slug);
 
 // 앱뜰 카드 배지 색 (AppCard.tsx getCategoryStyle 과 같은 값)
 const BADGE = {
@@ -23,10 +22,13 @@ const BADGE = {
 };
 
 const items = slugs.map((slug) => {
-  const dir = build(slug);
-  const { app } = compose(slug);
-  const uri = (f) => `data:image/png;base64,${readFileSync(join(dir, f)).toString("base64")}`;
-  return { slug, app, uri };
+  const { app, wide, iconL112, iconL0, iconS } = compose(slug);
+  const preview = (svg, size) => `data:image/png;base64,${png(svg, size).toString("base64")}`;
+  const images = {
+    "og-1200x630.png": preview(wide, 1200), "icon-512.png": preview(iconL112, 512),
+    "icon-180.png": preview(iconL0, 180), "icon-32.png": preview(iconS, 32), "icon-16.png": preview(iconS, 16),
+  };
+  return { slug, app, uri: (file) => images[file] };
 });
 
 const page = (title, body, extraCss = "") => `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
@@ -77,7 +79,6 @@ sheets.R8 = page("R8 나란히 비교: 원본 / 흑백 / 녹색약",
   `<div>${r8body}</div><div style="filter:grayscale(1)">${r8body}</div><div style="filter:url(#deut)">${r8body}</div>`);
 
 // W1~W6 와이드 장면 (9-7)
-const wideUri = (svgText) => `data:image/png;base64,${Buffer.from(new Resvg(svgText, { fitTo: { mode: "width", value: 1200 } }).render().asPng()).toString("base64")}`;
 const cardAt = (it, uri, k) => {
   const [bg, fg] = BADGE[it.app.category] || ["#eee", "#555"];
   return `<div style="flex-shrink:0;width:${300 * k}px;border-radius:${16 * k}px;overflow:hidden;box-shadow:0 4px 6px rgba(0,0,0,.1);background:#fff">
@@ -91,25 +92,11 @@ sheets.W2 = page("W2 앱뜰 카드 1배 / 2배", `<div class="row" style="backgr
   <div class="row" style="background:#FAFAF5;padding:24px;flex-wrap:wrap">${items.map((it) => cardAt(it, it.uri("og-1200x630.png"), 2)).join("")}</div>`);
 sheets.W3 = sheets.R6.replace("R6 카카오톡 링크 미리보기 260×136", "W3 카카오톡 링크 미리보기 260×136");
 sheets.W4 = page("W4 와이드 흑백", `<div style="display:flex;flex-direction:column;gap:16px;filter:grayscale(1)">${w1}</div>`);
-sheets.W5 = page("W5 가운데 630×630 (소품 없이도 성립하는가)", `<div class="row">${items.map((it) => cell(`<div style="width:315px;height:315px;overflow:hidden"><img src="${it.uri("og-1200x630.png")}" width="600" style="margin-left:-142.5px"></div>`, it.slug)).join("")}</div>`);
-sheets.W6 = page("W6 바꿔 끼운 판 — 어색해 보여야 정체성 합격", `<div class="row" style="flex-wrap:wrap">${items.map((it, i) => {
-  const other = items[(i - 1 + items.length) % items.length];
-  return cell(`<img src="${wideUri(compose(it.slug, other.slug).wide)}" width="600">`, `${it.slug} 꽃 + ${other.slug} 소품`);
-}).join("")}</div>`);
-
-// W7 소품 블러: 카드 1배 크기(소품 칸 240 → 48px)로 줄였다가 4배 확대 + 흐린 판. 글자·과녁·그래프로 읽히면 실패
-const propPng = (slug, side) => {
-  const src = readFileSync(join(ROOT, "props", `${slug}.svg`), "utf8");
-  const vb = side === "left" ? "0 0 240 240" : "240 0 240 240";
-  const body = src.slice(src.indexOf(">", src.indexOf("<svg")) + 1, src.lastIndexOf("</svg>"));
-  const svgText = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="240" height="240"><rect x="-1000" y="-1000" width="3000" height="3000" fill="#EEE7D4"/>${body}</svg>`;
-  return `data:image/png;base64,${Buffer.from(new Resvg(svgText, { fitTo: { mode: "width", value: 48 } }).render().asPng()).toString("base64")}`;
-};
-const withProps = items.filter((it) => existsSync(join(ROOT, "props", `${it.slug}.svg`)));
-sheets.W7 = page("W7 소품 블러 (카드 1배 → 4배 확대 / 흐림) — 글자·과녁·그래프로 읽히면 실패", `<div class="row" style="flex-wrap:wrap">${withProps.flatMap((it) => ["left", "right"].map((side) => {
-  const u = propPng(it.slug, side);
-  return cell(`<div style="display:flex;gap:8px;align-items:flex-start"><img src="${u}" width="48"><img src="${u}" width="192" class="px"><img src="${u}" width="192" class="px" style="filter:blur(5px)"></div>`, `${it.slug} ${side}`);
-})).join("")}</div>`);
+sheets.W5 = page("W5 가운데 630×630 자르기", `<div class="row">${items.map((it) => cell(`<div style="width:315px;height:315px;overflow:hidden"><img src="${it.uri("og-1200x630.png")}" width="600" style="margin-left:-142.5px"></div>`, it.slug)).join("")}</div>`);
+sheets.W6 = page("W6 실제 대표 화면과 앱 이름 · 360px", `<div class="row" style="flex-wrap:wrap">${items.map((it) =>
+  cell(`<img src="${it.uri("og-1200x630.png")}" width="360">`, it.slug)).join("")}</div>`);
+sheets.W7 = page("W7 꽃 타일과 하단 문구 · 원본 크기", items.map((it) =>
+  cell(`<div style="width:1200px;height:168px;overflow:hidden"><img src="${it.uri("og-1200x630.png")}" width="1200" style="display:block;margin-top:-462px"></div>`, it.slug)).join(""));
 
 // R9 블러 시험: 실눈으로 본 것처럼 흐리게 해서 얼굴·나비 같은 엉뚱한 형태로 읽히는지 본다
 sheets.R9 = page("R9 블러 시험 (32·16px 확대 후 흐림) — 얼굴·가면·나비로 읽히면 실패", [[32, 256, 6], [16, 128, 4]].map(([size, w, blur]) =>

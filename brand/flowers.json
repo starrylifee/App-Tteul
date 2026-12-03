@@ -365,5 +365,17 @@
     "icon": "flashlight",
     "name": "손전등",
     "petal": "F-BROWN"
+  },
+  {
+    "slug": "k-motif-studio",
+    "icon": "lotus-sneaker",
+    "name": "연꽃무늬 스니커즈",
+    "petal": "F-NAVY"
+  },
+  {
+    "slug": "contour-island-lab",
+    "icon": "boot",
+    "name": "등산화",
+    "petal": "F-NAVY"
   }
 ]

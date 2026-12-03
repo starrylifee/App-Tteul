@@ -5,11 +5,13 @@
   "description": "앱뜰 브랜드 아이콘·썸네일 생성기 (앱 본체 빌드와 무관)",
   "scripts": {
     "build": "node build.mjs",
+    "test": "node --test build.test.mjs",
     "review": "node review.mjs"
   },
   "dependencies": {
     "@phosphor-icons/core": "^2.1.1",
     "@resvg/resvg-js": "^2.6.2",
+    "jpeg-js": "0.4.4",
     "playwright": "1.58.2"
   }
 }
