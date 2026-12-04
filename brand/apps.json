@@ -408,12 +408,12 @@
     "thumbnail": "https://srvrtxsfobiemugtbkkf.supabase.co/storage/v1/object/public/thumbnails/official/1792833704858.webp"
   },
   {
-    "id": null,
+    "id": 76,
     "slug": "nexttimetable",
     "title": "전담 시간표 설계",
     "category": "학급운영",
-    "url": "https://nexttimetable.vercel.app/",
-    "thumbnail": ""
+    "url": "https://nexttimetable.vercel.app",
+    "thumbnail": "https://srvrtxsfobiemugtbkkf.supabase.co/storage/v1/object/public/thumbnails/official/1796384709900.webp"
   },
   {
     "id": 65,
