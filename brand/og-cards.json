@@ -356,6 +356,13 @@
       "연간 수업시수를 확인해요"
     ]
   },
+  "nexttimetable": {
+    "subject": "학급운영 · 시간표",
+    "caption": [
+      "전담·강사 시간표를",
+      "계단식으로 짜고 옮겨요"
+    ]
+  },
   "class-bookshelf": {
     "subject": "학급운영 · 독서",
     "caption": [

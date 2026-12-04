@@ -313,6 +313,13 @@
     "ogTitle": "학사일정"
   },
   {
+    "slug": "nexttimetable",
+    "icon": "table",
+    "name": "표",
+    "petal": "F-NAVY",
+    "ogTitle": "전담 시간표 설계"
+  },
+  {
     "slug": "class-bookshelf",
     "icon": "books",
     "name": "책장",

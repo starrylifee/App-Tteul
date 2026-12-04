@@ -408,6 +408,14 @@
     "thumbnail": "https://srvrtxsfobiemugtbkkf.supabase.co/storage/v1/object/public/thumbnails/official/1792833704858.webp"
   },
   {
+    "id": null,
+    "slug": "nexttimetable",
+    "title": "전담 시간표 설계",
+    "category": "학급운영",
+    "url": "https://nexttimetable.vercel.app/",
+    "thumbnail": ""
+  },
+  {
     "id": 65,
     "slug": "class-bookshelf",
     "title": "우리 반 책장",
