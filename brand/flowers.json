@@ -1,5 +1,11 @@
 [
   {
+    "slug": "sindap-mecha-flight",
+    "icon": "airplane-tilt",
+    "name": "비행기",
+    "petal": "F-SKY"
+  },
+  {
     "slug": "ai-style-changer",
     "icon": "t-shirt",
     "name": "티셔츠",

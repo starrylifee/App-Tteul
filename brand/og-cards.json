@@ -1,4 +1,12 @@
 {
+  "sindap-mecha-flight": {
+    "subject": "창체 · 비행 게임",
+    "caption": [
+      "세 기체 중 하나를 골라",
+      "45초 동안 별을 모아요"
+    ],
+    "footer": "#142545"
+  },
   "ai-style-changer": {
     "subject": "미술 · AI",
     "caption": [
